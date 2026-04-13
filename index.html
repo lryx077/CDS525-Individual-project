@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Li Ya | Personal Job-Seeking Website</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #2563eb;
+      --brand-soft: #dbeafe;
+      --accent: #0f172a;
+      --success: #047857;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 22%, var(--bg) 100%);
+      line-height: 1.65;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(247, 249, 252, 0.88);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--accent);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 72px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(30px, 5vw, 48px); }
+    h2 { font-size: clamp(24px, 3vw, 32px); }
+    h3 { font-size: 20px; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: white;
+    }
+
+    .btn-primary:hover { text-decoration: none; opacity: 0.94; }
+
+    .btn-secondary {
+      background: white;
+      color: var(--accent);
+      border-color: var(--line);
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .summary-item {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .bullet {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .project-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .project-meta {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .project-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .label {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .resume-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+    }
+
+    footer {
+      padding: 34px 0 60px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Li Ya</div>
+      <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume / CV</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <section class="hero-card">
+        <div class="eyebrow">Job-Seeking Personal Website</div>
+        <h1>Seeking Data Analyst / Business Analytics / Entry-Level Data Science Opportunities</h1>
+        <p class="subtitle">
+          I am a final-year student with internship experience in data analysis, accounting support, and algorithm engineering,
+          with practical project experience in machine learning, data cleaning, classification modeling, and business-oriented reporting.
+        </p>
+        <div class="tags">
+          <span class="tag">Data Analytics</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Reporting & Storytelling</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="#contact">Contact Me</a>
+        </div>
+        <div class="note">Ready for GitHub Pages upload.</div>
+      </section>
+
+      <aside class="hero-card">
+        <h3>Quick Highlights</h3>
+        <ul class="summary-list">
+          <li class="summary-item"><strong>Education:</strong> B.S. in Mechanical Design Manufacturing and Automation, Guangdong University of Petrochemical</li>
+          <li class="summary-item"><strong>Graduation:</strong> Expected June 2025</li>
+          <li class="summary-item"><strong>Internship Focus:</strong> Data cleaning, dashboard support, KPI tracking, and algorithm assistance</li>
+          <li class="summary-item"><strong>Strengths:</strong> Structured analysis, practical ML workflow, and business-facing communication</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>About Me</h2>
+          <p class="muted">A short introduction, education background, and strengths.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <p>
+              Hello, I’m <strong>Li Ya</strong>. I am a final-year undergraduate student who is interested in data analytics,
+              business analysis, and applied machine learning. Through internship and project experience, I have worked on data cleaning,
+              dashboard support, feature analysis, model evaluation, and result presentation. I enjoy turning messy data into clear findings
+              and presenting results in a structured way for decision-making. I am currently seeking an internship or entry-level role in
+              data analysis, business analytics, or related fields.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Education</h3>
+            <p><strong>Guangdong University of Petrochemical</strong><br>
+            Bachelor of Science in Mechanical Design Manufacturing and Automation<br>
+            Expected Graduation: June 2025</p>
+            <p class="muted">GPA: 75/100 | Honor: Comprehensive Scholarship for Students (October 2023)</p>
+            <h3 style="margin-top:20px;">Strengths / Focus Areas</h3>
+            <ul class="bullet">
+              <li>Data cleaning and preprocessing for analysis and modeling</li>
+              <li>Machine learning workflow understanding, especially classification tasks</li>
+              <li>Clear reporting and project presentation for academic and business contexts</li>
+              <li>Cross-functional support through structured execution and teamwork</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2>Skills</h2>
+          <p class="muted">Organized by technical skills, business skills, and tools.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Technical Skills</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Excel</li>
+              <li>Machine Learning Basics</li>
+              <li>Data Cleaning & Preprocessing</li>
+              <li>Classification Evaluation Metrics</li>
+              <li>Data Visualization</li>
+              <li>Basic Statistics</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Business Skills</h3>
+            <ul class="skill-list">
+              <li>Problem Framing</li>
+              <li>KPI Tracking</li>
+              <li>Operational Data Support</li>
+              <li>Reporting & Storytelling</li>
+              <li>Insight Communication</li>
+              <li>Team Collaboration</li>
+              <li>Result Presentation</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools</h3>
+            <ul class="skill-list">
+              <li>pandas</li>
+              <li>scikit-learn</li>
+              <li>TensorFlow (basic project usage)</li>
+              <li>Jupyter / Colab</li>
+              <li>GitHub</li>
+              <li>Google Sites / GitHub Pages</li>
+              <li>ProE</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2>Projects</h2>
+          <p class="muted">Portfolio projects with business context, data, methods, outcomes, and contributions.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card">
+            <div class="project-title-row">
+              <h3>Credit Card Fraud Detection</h3>
+              <div class="project-meta">2026</div>
+            </div>
+            <p><span class="label">Problem:</span> Built a fraud detection project to identify rare fraudulent transactions under a highly imbalanced setting, with the goal of improving risk screening and supporting better financial decision-making.</p>
+            <div class="project-block">
+              <p><span class="label">Data:</span> Used the Kaggle Credit Card Fraud Detection dataset with transaction-level records, PCA-based features, Time, Amount, and Class labels. The project focused on the challenge of severe class imbalance in fraud detection.</p>
+              <p><span class="label">Approach:</span> Performed data cleaning, missing-value and invalid-record checks, exploratory analysis, and preparation for classification modeling. Evaluated performance using imbalance-sensitive metrics such as precision, recall, and F1-score instead of relying on accuracy alone.</p>
+              <p><span class="label">Outcome / Impact:</span> Produced a cleaned and analysis-ready dataset, clarified the class imbalance problem, and supported the team’s modeling and presentation work with interpretable findings. <strong>Replace this line with your final model metrics if available.</strong></p>
+              <p><span class="label">My Contribution:</span> Responsible for data cleaning, dataset inspection, class-distribution analysis, and presentation content related to preprocessing and exploratory analysis.</p>
+              <p><span class="label">Link:</span> Project materials available upon request.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="project-title-row">
+              <h3>ECG Classification for Cardiac Condition Detection</h3>
+              <div class="project-meta">2026</div>
+            </div>
+            <p><span class="label">Problem:</span> Worked on an ECG-based classification project to distinguish heart-condition categories such as LVH, MI, and NORM, aiming to support data-driven cardiac screening and model evaluation.</p>
+            <div class="project-block">
+              <p><span class="label">Data:</span> Used processed ECG heartbeat signals with multi-lead inputs and patient-level labels. The data required normalization, label filtering, and train/test preparation for classification tasks.</p>
+              <p><span class="label">Approach:</span> Participated in machine learning experimentation using Random Forest and evaluation metrics such as accuracy, precision, recall, F1-score, ROC-AUC, confusion matrix, and threshold tuning. Also compared baseline and improved model versions.</p>
+              <p><span class="label">Outcome / Impact:</span> Helped organize evaluation outputs and project reporting structure, making the results easier to interpret for project presentation and model comparison. <strong>Insert your final test metrics here.</strong></p>
+              <p><span class="label">My Contribution:</span> Supported experiment interpretation, presentation preparation, result organization, and summary of metrics for reporting and discussion.</p>
+              <p><span class="label">Link:</span> Project materials available upon request.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="project-title-row">
+              <h3>Hong Kong Smart Travel Planner Agent</h3>
+              <div class="project-meta">2026</div>
+            </div>
+            <p><span class="label">Problem:</span> Designed a travel-planning web application that generates a Hong Kong itinerary based on user inputs such as budget and trip duration, improving planning efficiency and user experience.</p>
+            <div class="project-block">
+              <p><span class="label">Data:</span> Used structured JSON outputs from a backend planning service, including destination, number of days, estimated cost, budget limit, and itinerary details.</p>
+              <p><span class="label">Approach:</span> Focused on front-end design and user interaction using modern web technologies. Built a clean interface with a hero section, budget dashboard, and itinerary cards to visualize travel recommendations clearly.</p>
+              <p><span class="label">Outcome / Impact:</span> Delivered a front-end prototype that improved readability of planning results and supported integration with the backend service for demonstration. <strong>Add your deployment link here if available.</strong></p>
+              <p><span class="label">My Contribution:</span> Responsible for front-end page design, interface structure, visual layout, and iteration based on functional requirements from the team.</p>
+              <p><span class="label">Link:</span> <a href="https://github.com/lryx077/CDS525-Individual-project" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="section-header">
+          <h2>Resume / CV</h2>
+          <p class="muted">Provide a downloadable or viewable resume link.</p>
+        </div>
+        <article class="card">
+          <div class="resume-box">
+            <div>
+              <h3>Resume Ready</h3>
+              <p class="muted">Your PDF resume is included in this GitHub Pages package.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="./Li_Ya_CV.pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+              <a class="btn btn-secondary" href="./Li_Ya_CV.pdf" download>Download PDF</a>
+            </div>
+          </div>
+          <div class="project-block">
+            <p><span class="label">Internship Experience:</span> Data Analyst Intern, Accounting Assistant, and Algorithm Engineer Assistant.</p>
+            <p><span class="label">Course / Project Areas:</span> Data analytics, machine learning, reporting, and business-oriented problem solving.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p class="muted">Email is required. LinkedIn and GitHub are optional but recommended.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-item">
+            <h3>Email</h3>
+            <p><a href="mailto:986131996@qq.com">986131996@qq.com</a></p>
+          </article>
+          <article class="contact-item">
+            <h3>Phone</h3>
+            <p><a href="tel:+8618818571331">+86 18818571331</a></p>
+          </article>
+          <article class="contact-item">
+            <h3>LinkedIn / GitHub</h3>
+            <p>LinkedIn: add later if needed<br><a href="https://github.com/lryx077/CDS525-Individual-project" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Li Ya. Built for personal job-seeking website project on GitHub Pages.
+    </div>
+  </footer>
+</body>
+</html>
